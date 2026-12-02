@@ -22,13 +22,12 @@ export function Simulation({
 }) {
   const { camera, raycaster, size } = useThree();
 
-  camera.position.setX(0);
-  camera.position.setY(0);
-  camera.position.setZ(500);
-
   useEffect(() => {
-    camera.position.setX(particleSystem.approximateHalfClothWidth);
-    camera.position.setY(-size.height / 2);
+    camera.position.set(
+      particleSystem.approximateHalfClothWidth,
+      -size.height / 2,
+      500,
+    );
   }, [camera, size]);
 
   if (raycaster.params.Points) {

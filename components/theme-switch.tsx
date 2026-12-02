@@ -89,7 +89,7 @@ export function ThemeSwitch({ yInitial }: { yInitial: number }) {
       pathLength: 1,
       opacity: 1,
       transition: {
-        pathLength: { delay: 0.2, duration: 1, ease: "easeInOut" },
+        pathLength: { delay: 0.2, duration: 1, ease: "easeInOut" as const },
         opacity: { delay: 0.2, duration: 0.01 },
       },
     },

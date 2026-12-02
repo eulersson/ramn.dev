@@ -23,7 +23,7 @@ export function Cover() {
       return {
         scale: 1,
         transition: {
-          scale: { delay, type: "spring", siffness: 5, damping: 4 },
+          scale: { delay, type: "spring" as const, siffness: 5, damping: 4 },
         },
       };
     },

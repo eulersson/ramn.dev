@@ -44,6 +44,12 @@ export function Modal({ children }: { children: React.ReactNode }) {
     ? "w-[98vw] max-w-[900px] h-[98vh]"
     : "w-[90vw] max-w-[900px] h-[80vh] md:h-[90vh] lg:h-[95vh] xl:h-[90vh]";
 
+  // The route is also prerendered on the server, where there is no DOM to mount
+  // the portal on.
+  if (typeof document === "undefined") {
+    return null;
+  }
+
   return createPortal(
     <div
       className={cn(

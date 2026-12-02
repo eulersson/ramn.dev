@@ -45,14 +45,10 @@ const breakpoints: Breakpoints = {
  * ```
  */
 export function useBreakpoint<K extends BreakpointKey>(breakpointKey: K) {
-  let bool = false;
-  const breakpoint = breakpoints?.[breakpointKey];
-
-  if (breakpoint) {
-    bool = useMediaQuery({
-      query: `(min-width: ${breakpoint})`,
-    });
-  }
+  const breakpoint = breakpoints[breakpointKey];
+  const bool = useMediaQuery({
+    query: `(min-width: ${breakpoint})`,
+  });
 
   const capitalizedKey =
     breakpointKey[0].toUpperCase() + breakpointKey.substring(1);

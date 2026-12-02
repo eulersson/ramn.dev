@@ -12,8 +12,13 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { slug: string } }) {
-  const project = await getOneProjectData(params.slug);
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = await getOneProjectData(slug);
   const metadata = project.metadata;
 
   const playFairDisplayItalic = await fetch(

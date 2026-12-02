@@ -2,7 +2,7 @@
 
 // React
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 // Third-Party
 import { ChevronLeft, ChevronRight, X } from "lucide-react";

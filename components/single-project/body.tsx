@@ -77,6 +77,9 @@ export const SingleProjectBody = ({
           <MDXRemote
             source={readmeMarkdown}
             options={{
+              // `parseMarkdown` turns inline styles into JSX expressions, which get
+              // stripped by default. Allow them only on READMEs I control.
+              blockJS: !repo?.startsWith("eulersson/"),
               mdxOptions: {
                 remarkPlugins: [remarkGfm],
               },

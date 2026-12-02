@@ -132,7 +132,7 @@ export const ProjectCarousel = ({ projects }: { projects: ProjectInfo[] }) => {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: progress }}
                     style={{ originX: 0, scaleX: progress }}
-                    transition={{ type: "linear", duration: 0.1 }}
+                    transition={{ type: "tween", duration: 0.1 }}
                   />
                 </div>
               </motion.div>

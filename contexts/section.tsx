@@ -40,6 +40,7 @@ export function SectionProvider({ children }: { children: React.ReactNode }) {
 
 export function useSection() {
   const context = useContext(SectionContext);
+  const fallbackNavigationRunning = useRef(false);
   if (context === null) {
     // Return a zero-value
     return {
@@ -47,7 +48,7 @@ export function useSection() {
       setSection: () => {},
       sections: [],
       activeSectionIdx: 0,
-      navigationRunning: useRef(false),
+      navigationRunning: fallbackNavigationRunning,
     };
   }
   return context;
