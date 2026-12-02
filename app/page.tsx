@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 // Project
 import { PageWrapper } from "@/app/page-wrapper";
+import { warmUpCloth } from "@/components/cloth/warm-up";
 import { CoverWrapper } from "@/components/layout/cover-wrapper";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
@@ -30,6 +31,18 @@ const log = debug("page");
 const sectionsLog = debug("sections");
 
 export default function Page() {
+  useEffect(() => {
+    if (
+      toBool(process.env.NEXT_PUBLIC_DISABLE_COVER) ||
+      toBool(process.env.NEXT_PUBLIC_DISABLE_GRAPHICS)
+    ) {
+      return;
+    }
+    // The cover stands still from 2.55s (logo drawn) to 4.2s (logo leaving).
+    const timer = setTimeout(warmUpCloth, 2600);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <CoverWrapper renderPageAfter={3500} clearClothAfter={3500}>
       <SectionProvider>
