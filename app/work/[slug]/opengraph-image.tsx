@@ -1,8 +1,15 @@
+// Node.js
+import path from "path";
+import { readFile } from "fs/promises";
+
 // Next.js
 import { ImageResponse } from "next/og";
 
+// Third-Party
+import sharp from "sharp";
+
 // Project
-import { getOneProjectData } from "@/lib/projects";
+import { getAllProjectSlugs, getOneProjectData } from "@/lib/projects";
 
 // Image metadata
 export const size = {
@@ -11,6 +18,31 @@ export const size = {
 };
 
 export const contentType = "image/png";
+
+// Render every image at build time: `public` cannot be read from a deployed
+// function, and a broken image then fails the build rather than the request
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
+
+function readPublicFile(filePath: string) {
+  // Ignored by the tracer, otherwise all of `public` ends up in the function
+  return readFile(
+    path.join(/* turbopackIgnore: true */ process.cwd(), "public", filePath),
+  );
+}
+
+// The SVG renderer behind ImageResponse silently drops WebP images
+async function getHeaderImageSrc(filePath: string) {
+  const png = await sharp(await readPublicFile(filePath))
+    .resize(size.width, size.height, { fit: "cover" })
+    .flatten({ background: "#ffffff" })
+    .png()
+    .toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
+}
 
 export default async function Image({
   params,
@@ -21,13 +53,11 @@ export default async function Image({
   const project = await getOneProjectData(slug);
   const metadata = project.metadata;
 
-  const playFairDisplayItalic = await fetch(
-    "https://www.ramn.dev/fonts/PlayfairDisplay-Italic.ttf",
-  ).then((res) => res.arrayBuffer());
-
-  const firaMono = await fetch(
-    "https://www.ramn.dev/fonts/FiraMono-Regular.ttf",
-  ).then((res) => res.arrayBuffer());
+  const [playFairDisplayItalic, firaMono, headerImageSrc] = await Promise.all([
+    readPublicFile("fonts/PlayfairDisplay-Italic.ttf"),
+    readPublicFile("fonts/FiraMono-Regular.ttf"),
+    getHeaderImageSrc(metadata.headerImage || metadata.heroImage),
+  ]);
 
   return new ImageResponse(
     (
@@ -41,7 +71,7 @@ export default async function Image({
         }}
       >
         <img
-          src={`https://www.ramn.dev/${metadata.headerImage || metadata.heroImage}`}
+          src={headerImageSrc}
           style={{
             position: "absolute",
             top: "50%",
