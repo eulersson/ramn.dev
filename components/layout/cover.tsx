@@ -50,11 +50,13 @@ export function Cover() {
 
   return (
     <>
-      {/* Drawing of the initial cross, that will be replaced by 4 divs later on. */}
+      {/* Drawing of the initial cross, that will be replaced by 4 divs later on. It's not
+          `fixed` because iOS Safari would extend its background around the viewport. */}
       {cross && (
         <div
           key="cross"
-          className="bg-back border-2-fore fixed z-210 h-full w-full"
+          data-intro
+          className="bg-back border-2-fore absolute top-0 left-0 z-210 h-dvh w-full"
         >
           <motion.div
             className="w-ggpn bg-fore absolute top-0 left-[calc(50%-1px)]"
@@ -74,6 +76,7 @@ export function Cover() {
       {!cross && (
         <motion.div
           key="cover-center"
+          data-intro
           className="bg-back border-2-fore fixed inset-1/2 z-220 -m-[98px] h-[200px] w-[200px]"
           initial={{ scale: 0 }}
           animate={{

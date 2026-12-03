@@ -8,6 +8,7 @@ import { AnimatePresence } from "motion/react";
 
 // Project
 import { Cover } from "@/components/layout/cover";
+import { IntroStrip } from "@/components/layout/intro-strip";
 import { Spinner } from "@/components/layout/spinner";
 import { toBool } from "@/lib";
 
@@ -49,6 +50,14 @@ export function CoverWrapper({
   return (
     <AnimatePresence>
       {!disableCover && showCover && <Cover key="cover" />}
+      {/* Leaves with the tiles of the cover, see their `exit` in `Cover`. */}
+      {!disableCover && showCover && showPage && (
+        <IntroStrip
+          key="intro-strip"
+          exit={{ y: "100%" }}
+          transition={{ delay: 1, duration: 0.8, ease: "backOut" }}
+        />
+      )}
       {showPage && <div key="page">{children}</div>}
     </AnimatePresence>
   );

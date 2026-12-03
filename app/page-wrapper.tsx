@@ -9,6 +9,7 @@ import { AnimatePresence } from "motion/react";
 // Project
 import { Header, HeaderProvider } from "@/components/header";
 import { BackgroundGrid } from "@/components/layout/background-grid";
+import { IntroStrip } from "@/components/layout/intro-strip";
 import { Navbar } from "@/components/layout/navbar";
 import { Hero } from "@/components/sections/hero";
 import { cn, toBool } from "@/lib";
@@ -23,6 +24,11 @@ export function PageWrapper({
   heroRef: ForwardedRef<HTMLHeadingElement>;
 }) {
   const [showNavBar, setShowNavBar] = useState(false);
+
+  // Once the navbar is in place iOS Safari extends its color around the viewport.
+  const [showIntroStrip, setShowIntroStrip] = useState(
+    !toBool(process.env.NEXT_PUBLIC_DISABLE_NAVBAR),
+  );
 
   const [correctHeaderNavbarUpperSpace, setCorrectHeaderNavbarUpperSpace] =
     useState(false);
@@ -63,7 +69,10 @@ export function PageWrapper({
 
   return (
     <AnimatePresence>
-      {showNavBar && <Navbar key="navbar" />}
+      {showIntroStrip && <IntroStrip key="intro-strip" />}
+      {showNavBar && (
+        <Navbar key="navbar" onEntered={() => setShowIntroStrip(false)} />
+      )}
       {!toBool(process.env.NEXT_PUBLIC_DISABLE_HERO) && (
         <Hero
           key="hero"

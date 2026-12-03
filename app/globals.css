@@ -551,6 +551,11 @@
     }
   }
 
+  /* iOS Safari paints the status bar with the background of the body. */
+  body:has([data-intro]) {
+    background-color: var(--col-fore);
+  }
+
   /* We show our own default cursor. */
   * {
     cursor: none;

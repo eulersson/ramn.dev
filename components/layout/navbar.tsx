@@ -8,7 +8,7 @@ import { useSection } from "@/contexts/section";
 import { useBreakpoint } from "@/hooks/breakpoint";
 import { toBool } from "@/lib";
 
-export function Navbar() {
+export function Navbar({ onEntered }: { onEntered?: () => void }) {
   const { setSection, sections, activeSectionIdx, navigationRunning } =
     useSection();
 
@@ -86,6 +86,7 @@ export function Navbar() {
                 ...animateExtra,
               }}
               transition={{ duration: 0.6 }} // make it no smaller than the setSection debounce amounts
+              onAnimationComplete={onEntered}
               style={style}
               onClick={() => {
                 navigationRunning.current = true;
