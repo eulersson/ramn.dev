@@ -53,7 +53,8 @@ export function Career() {
   ];
   const job = jobs[activeEmployer];
 
-  const galleryGridClassName = gridColsClasses[job["images"]!.length];
+  // Not every job has images.
+  const images = job["images"] ?? [];
 
   const headerContext = useHeader();
   const fallbackMotionValue = useMotionValue(0);
@@ -165,7 +166,7 @@ export function Career() {
           key={job["title"]}
           className={cn(
             `px/6) space-y-3 px-6 py-3 font-sans`,
-            job["images"] && job["images"].length ? "" : "grow",
+            images.length ? "" : "grow",
           )}
           initial="hidden"
           animate="show"
@@ -192,18 +193,18 @@ export function Career() {
           ))}
         </motion.ul>
 
-        {job["images"] && job["images"].length && (
+        {images.length > 0 && (
           <>
             <MacBookShowcase
               className="xs:px-8 mt-2 px-1 sm:px-25 md:px-20 xl:px-30"
-              images={job["images"]}
+              images={images}
             />
             <div className="mx-[10px] mt-[15px] mb-[10px] grow">
               <Gallery
                 key={job["company"]}
                 className="mb-2 opacity-75 group-[.is-zoomed]/zoom-container:opacity-100 hover:opacity-100"
-                gridClassName={cn("h-full", galleryGridClassName)}
-                images={job["images"]}
+                gridClassName={cn("h-full", gridColsClasses[images.length])}
+                images={images}
               />
             </div>
           </>
